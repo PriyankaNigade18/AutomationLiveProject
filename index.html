@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AutomationWithPriyanka</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 data-testid="site-title">AutomationWithPriyanka</h1>
+      <nav class="nav">
+        <button data-testid="nav-home" data-route="home">Home</button>
+        <button data-testid="nav-login" data-route="login">Login</button>
+        <button data-testid="nav-forms" data-route="forms">Forms</button>
+        <button data-testid="nav-api" data-route="api">API Playground</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section id="page-home" class="page active">
+        <h2 data-testid="home-heading">Welcome to AutomationWithPriyanka</h2>
+        <p data-testid="home-description">
+          This site is designed to help you practice Selenium, Cypress, and Playwright
+          with real-world UI and API scenarios.
+        </p>
+
+        <ul data-testid="home-feature-list">
+          <li>Login and Form Validations</li>
+          <li>API-based tables and waits</li>
+          <li>Dynamic elements and delayed responses</li>
+          <li>Perfect locators using id, name, and data-testid</li>
+        </ul>
+
+        <p data-testid="home-note">
+          Use the navigation buttons above to switch between different practice pages.
+        </p>
+      </section>
+
+      <section id="page-login" class="page">
+        <h2 data-testid="login-heading">Login Page</h2>
+        <p>
+          Use this page to practice positive and negative login test cases.
+          Valid credentials for success:
+        </p>
+        <ul>
+          <li data-testid="valid-email">Email: admin@automationwithpriyanka.com</li>
+          <li data-testid="valid-password">Password: Admin@123</li>
+        </ul>
+
+        <form id="login-form" data-testid="login-form">
+          <div>
+            <label for="email">Email</label>
+            <input
+              data-testid="login-email"
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter email"
+            />
+          </div>
+
+          <div>
+            <label for="password">Password</label>
+            <input
+              data-testid="login-password"
+              id="password"
+              name="password"
+              type="password"
+              placeholder="Enter password"
+            />
+          </div>
+
+          <button data-testid="login-submit" type="submit">
+            Login
+          </button>
+        </form>
+
+        <p
+          id="login-message"
+          data-testid="login-message"
+          class="hidden"
+        ></p>
+      </section>
+
+      <section id="page-forms" class="page">
+        <h2 data-testid="forms-heading">Forms &amp; Validations</h2>
+        <p>
+          Use this form to practice filling, validation, and assertion of field values.
+        </p>
+
+        <form id="practice-form" data-testid="practice-form">
+          <div>
+            <label for="fullName">Full Name (required)</label>
+            <input
+              id="fullName"
+              name="fullName"
+              data-testid="input-fullName"
+              type="text"
+              required
+            />
+          </div>
+
+          <fieldset>
+            <legend>Gender</legend>
+            <label>
+              <input
+                type="radio"
+                name="gender"
+                value="female"
+                data-testid="gender-female"
+              />
+              Female
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="gender"
+                value="male"
+                data-testid="gender-male"
+              />
+              Male
+            </label>
+            <label>
+              <input
+                type="radio"
+                name="gender"
+                value="other"
+                data-testid="gender-other"
+              />
+              Other
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Tools you use</legend>
+            <label>
+              <input
+                type="checkbox"
+                name="tools"
+                value="selenium"
+                data-testid="tool-selenium"
+              />
+              Selenium
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="tools"
+                value="cypress"
+                data-testid="tool-cypress"
+              />
+              Cypress
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="tools"
+                value="playwright"
+                data-testid="tool-playwright"
+              />
+              Playwright
+            </label>
+          </fieldset>
+
+          <div>
+            <label for="experience">Years of Experience</label>
+            <select
+              id="experience"
+              name="experience"
+              data-testid="select-experience"
+            >
+              <option value="0-1">0-1</option>
+              <option value="1-3">1-3</option>
+              <option value="3-5">3-5</option>
+              <option value="5+">5+</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="comments">Comments</label>
+            <textarea
+              id="comments"
+              name="comments"
+              data-testid="textarea-comments"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <button type="submit" data-testid="form-submit">
+            Submit Form
+          </button>
+        </form>
+
+        <div id="form-summary" data-testid="form-summary" class="hidden">
+          <h3>Form Submitted Data</h3>
+          <pre id="form-summary-content"></pre>
+        </div>
+      </section>
+
+      <section id="page-api" class="page">
+        <h2 data-testid="api-heading">API Playground</h2>
+
+        <div>
+          <h3>Users Table</h3>
+          <button
+            data-testid="btn-fetch-users"
+            id="btn-fetch-users"
+          >
+            Load Users
+          </button>
+
+          <p id="users-loading" data-testid="users-loading" class="hidden">
+            Loading users...
+          </p>
+
+          <table data-testid="users-table" id="users-table" border="1" class="hidden">
+            <thead>
+              <tr>
+                <th data-testid="col-id">ID</th>
+                <th data-testid="col-name">Name</th>
+                <th data-testid="col-email">Email</th>
+                <th data-testid="col-role">Role</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+
+        <hr />
+
+        <div>
+          <h3>Delayed Response (Waits Practice)</h3>
+          <button
+            data-testid="btn-delayed-api"
+            id="btn-delayed-api"
+          >
+            Call Delayed API (5s)
+          </button>
+
+          <p id="delay-loading" data-testid="delay-loading" class="hidden">
+            Please wait...
+          </p>
+
+          <p id="delay-message" data-testid="delay-message" class="hidden"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p data-testid="footer-text">
+        © <span id="year"></span> AutomationWithPriyanka – Practice Automation Scenarios
+      </p>
+    </footer>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
